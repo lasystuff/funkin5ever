@@ -59,6 +59,7 @@ _data = {
 }
 
 [node name="soundtray" type="CanvasLayer" unique_id=78358264 node_paths=PackedStringArray("animation_player", "bars")]
+process_mode = 3
 layer = 101
 script = ExtResource("1_05mnd")
 animation_player = NodePath("animation_player")

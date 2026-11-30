@@ -11,12 +11,12 @@ func get_chart(chart_path:String, difficulty:String = "normal") -> Chart:
 	var base = get_raw_chart(chart_path, difficulty)
 	var chart:Chart = Chart.new()
 	
-	chart.scroll_speed = base.scroll_speed
+	chart.scroll_speed = base.get("scroll_speed", 1)
 	
-	for change in base.bpm_changes:
+	for change in base.get("bpm_changes", [{"time": 0, "bpm": 100}]):
 		chart.bpm_changes.push_back(BPMChange.new(change.time, change.bpm, change.get("denominator", 4), change.get("numerator", 4)))
 	
-	for n in base.notes:
+	for n in base.get("notes", []):
 		var note = NoteData.new()
 		note.column = n.column
 		note.time = n.time
