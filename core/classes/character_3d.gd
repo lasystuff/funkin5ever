@@ -62,8 +62,8 @@ func beat_hit(beat:int) -> void:
 	if dance_animations.size() < 1:
 		return
 	if Conductor.instance.current_beat >= last_sing_beat + 2:
-		if beat % dance_thing == 0 && danceable:
-			play_anim(dance_animations[dance_index], true)
+			if !dance_animations[dance_index].is_empty():
+				play_anim(dance_animations[dance_index], true)
 			dance_index += 1
 			if dance_index >= dance_animations.size():
 				dance_index = 0
