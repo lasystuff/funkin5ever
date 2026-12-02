@@ -59,10 +59,11 @@ func reload_skin() -> void:
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
-	if !Song.current.in_chart_editor:
+	if !Song.current.in_chart_editor or !note_queues.is_empty():
 		if note_queues.size() > note_queue_index:
-			while note_queues[note_queue_index].time - 0.3 <= Conductor.instance.song_position:
-				note_queue_index += 1
+			#fix later
+		#	while note_queues[note_queue_index].time - 0.3 <= Conductor.instance.song_position:
+		#		note_queue_index += 1
 			
 			var queue:NoteData = note_queues[note_queue_index]
 			if queue.time - 3 <= Conductor.instance.song_position:
